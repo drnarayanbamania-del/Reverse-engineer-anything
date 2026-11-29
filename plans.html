@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plans — Bamania's Tech</title>
+  <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --purple: #7c3aed;
+      --purple-soft: #ede9fe;
+      --purple-deep: #4c1d95;
+      --ink: #1b1533;
+      --muted: #6b7280;
+      --line: #efeff2;
+      --amber: #ffc10a;
+      --amber-tint: #fff8e5;
+      --red: #ef4444;
+      --green: #22c55e;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+      background: #f5f5f7;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    .app {
+      width: min(620px, 100%);
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* top bar */
+    .bar {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 18px;
+      background: #fff;
+    }
+
+    .bar a.home {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      color: var(--purple);
+      text-decoration: none;
+    }
+
+    .bar h1 {
+      margin: 0;
+      font-size: 1.6rem;
+      letter-spacing: -0.01em;
+    }
+
+    .chips {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: var(--purple);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .chip.round {
+      width: 44px;
+      padding: 0;
+      justify-content: center;
+    }
+
+    /* intro */
+    .sheet { padding: 22px 18px 0; }
+
+    .intro {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .badge {
+      flex: 0 0 auto;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #4b4b4f;
+      display: grid;
+      place-items: center;
+      color: #fff;
+    }
+
+    .intro h2 {
+      margin: 0 0 2px;
+      font-size: 1.35rem;
+      letter-spacing: -0.01em;
+    }
+
+    .intro p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .meter {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 22px 0 16px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #4b4b52;
+    }
+
+    .meter .track {
+      flex: 1;
+      height: 8px;
+      border-radius: 999px;
+      background: #e7e7ec;
+      overflow: hidden;
+    }
+
+    .meter .track span {
+      display: block;
+      height: 100%;
+      width: 100%;
+      background: var(--red);
+    }
+
+    .meter b { color: #d13b3b; font-weight: 700; }
+
+    /* plan table */
+    .card {
+      background: #fff;
+      border-radius: 22px;
+      box-shadow: 0 6px 24px rgba(24, 12, 60, 0.07);
+      overflow: hidden;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    thead th {
+      padding: 16px 8px 12px;
+      vertical-align: bottom;
+      font-weight: 600;
+    }
+
+    thead th:first-child { width: 32%; }
+
+    th .pill {
+      display: block;
+      width: 100%;
+      padding: 10px 6px;
+      border: 0;
+      border-radius: 16px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      line-height: 1.25;
+      font-weight: 700;
+      cursor: pointer;
+      transition: box-shadow 0.15s ease, transform 0.1s ease;
+    }
+
+    th .pill:hover { transform: translateY(-1px); }
+
+    th .pill:focus-visible {
+      outline: 3px solid var(--purple);
+      outline-offset: 2px;
+    }
+
+    th .pill[aria-pressed="true"] { box-shadow: 0 0 0 2px #fff, 0 0 0 4px currentColor; }
+
+    .cta-note {
+      margin: 12px 4px 0;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #5c5c63;
+    }
+
+    .btn[aria-disabled="true"] {
+      background: #e3e3e8;
+      color: #7a7a82;
+      box-shadow: none;
+      cursor: default;
+      pointer-events: none;
+    }
+
+    th.free .pill { background: #f2f2f5; color: #5c5c63; }
+    th.premium .pill { background: var(--purple-soft); color: var(--purple-deep); }
+    th.pro .pill { background: var(--amber); color: #2b2100; }
+    th .price { display: block; font-size: 0.95rem; margin-top: 2px; }
+
+    tbody th {
+      text-align: left;
+      font-weight: 500;
+      color: #3c3c44;
+      padding: 11px 10px 11px 16px;
+    }
+
+    tbody td {
+      text-align: center;
+      padding: 11px 6px;
+      color: #1f1f27;
+      font-weight: 600;
+    }
+
+    tbody tr + tr th,
+    tbody tr + tr td { border-top: 1px solid var(--line); }
+
+    td.na { color: #b9b9c2; font-weight: 500; }
+    td.yes svg { display: block; margin: 0 auto; color: var(--green); }
+
+    td:nth-child(4) { background: var(--amber-tint); }
+
+    .note {
+      margin: 0;
+      padding: 14px 16px 18px;
+      font-size: 0.85rem;
+      color: #4b4b52;
+      border-top: 1px solid var(--line);
+    }
+
+    .note .tick { color: var(--green); font-weight: 700; margin-right: 4px; }
+
+    /* bottom dock */
+    .dock {
+      margin-top: auto;
+      padding: 26px 18px 22px;
+    }
+
+    .btn {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: var(--amber);
+      color: #221a00;
+      font-weight: 800;
+      font-size: 1.05rem;
+      padding: 18px;
+      border-radius: 999px;
+      box-shadow: 0 10px 22px rgba(255, 193, 10, 0.35);
+      transition: background 0.15s ease;
+    }
+
+    .btn:hover { background: #f5b700; }
+
+    .trust {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 20px 0 6px;
+      padding: 0;
+      text-align: center;
+      color: #5c5c63;
+      font-size: 0.78rem;
+      line-height: 1.35;
+    }
+
+    .trust svg { display: block; margin: 0 auto 6px; color: #4b4b52; }
+
+    @media (max-width: 420px) {
+      .bar h1 { font-size: 1.4rem; }
+      table { font-size: 0.85rem; }
+      tbody th { padding-left: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="bar">
+      <a class="home" href="index.html" aria-label="Back to home">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M4 7h11M4 12h9M4 17h11"/><path d="M20 9l-3 3 3 3"/>
+        </svg>
+      </a>
+      <h1>Plans</h1>
+      <div class="chips">
+        <span class="chip">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+            <path d="M12 3l2.6 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9 6.7 19.8l1.1-6.1L3.3 9.4l6.1-.8z"/>
+          </svg>
+          x0
+        </span>
+        <span class="chip round" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+            <path d="M12 3l2.6 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9 6.7 19.8l1.1-6.1L3.3 9.4l6.1-.8z"/>
+          </svg>
+        </span>
+      </div>
+    </header>
+
+    <main class="sheet">
+      <section class="intro">
+        <span class="badge" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+            <path d="M12 3l2.6 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9 6.7 19.8l1.1-6.1L3.3 9.4l6.1-.8z"/>
+          </svg>
+        </span>
+        <div>
+          <h2>Choose Your Plan</h2>
+          <p>One-time payment · Lifetime access · No hidden fees</p>
+        </div>
+      </section>
+
+      <div class="meter">
+        <span>Free scans</span>
+        <div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" aria-label="Free scans left">
+          <span></span>
+        </div>
+        <b>0 of 5 left</b>
+      </div>
+
+      <section class="card">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col"></th>
+              <th scope="col" class="free"><button type="button" class="pill" data-plan="free" aria-pressed="false">Free<br>Current</button></th>
+              <th scope="col" class="premium"><button type="button" class="pill" data-plan="premium" aria-pressed="false">Premium<span class="price">₹699</span></button></th>
+              <th scope="col" class="pro"><button type="button" class="pill" data-plan="pro" aria-pressed="true">Pro<span class="price">₹1,999</span></button></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Single scans</th>
+              <td>5 lifetime</td>
+              <td>100 daily</td>
+              <td>100 daily</td>
+            </tr>
+            <tr>
+              <th scope="row">Batch folders</th>
+              <td class="na">✕</td>
+              <td>3 trials</td>
+              <td>10 daily</td>
+            </tr>
+            <tr>
+              <th scope="row">Batch pages</th>
+              <td class="na">✕</td>
+              <td>60 total</td>
+              <td>200 daily</td>
+            </tr>
+            <tr>
+              <th scope="row">Flip books</th>
+              <td class="na">✕</td>
+              <td>3 trials</td>
+              <td>10 daily</td>
+            </tr>
+            <tr>
+              <th scope="row">Flip book pages</th>
+              <td class="na">✕</td>
+              <td>60 total</td>
+              <td>200 daily</td>
+            </tr>
+            <tr>
+              <th scope="row">Flip book create</th>
+              <td class="na">✕</td>
+              <td>Unlimited</td>
+              <td>Unlimited</td>
+            </tr>
+            <tr>
+              <th scope="row">Flip book export</th>
+              <td class="na">✕</td>
+              <td class="yes">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg>
+              </td>
+              <td class="yes">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Priority support</th>
+              <td class="na">✕</td>
+              <td class="yes">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg>
+              </td>
+              <td class="yes">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="note"><span class="tick">✓</span>In every plan: PDF export (Unlimited) · Translation (offline) · Folders + Trash · Backup &amp; Restore</p>
+      </section>
+    </main>
+
+    <footer class="dock">
+      <a class="btn" id="cta" href="#" rel="noopener">Get Pro · ₹1,999</a>
+      <p class="cta-note" id="cta-note">One-time payment. Lifetime access, no renewals.</p>
+      <ul class="trust">
+        <li>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.2-2.9 7.5-7 9-4.1-1.5-7-4.8-7-9V6z"/></svg>
+          Google Play<br>secured
+        </li>
+        <li>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="3"/><circle cx="12" cy="12" r="2.6"/><path d="M7 6l1.5-2h7L17 6"/></svg>
+          One-time<br>payment
+        </li>
+        <li>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M13 2L5 14h5l-1 8 8-12h-5z"/></svg>
+          Instant<br>activation
+        </li>
+      </ul>
+    </footer>
+  </div>
+
+  <script>
+    /*
+      Razorpay Payment Links — one-time, INR.
+      Create one link per paid plan (Razorpay Dashboard → Payment Links →
+      "Fixed amount", amount 699 / 1999, quantity 1, collect customer email),
+      then paste the https://rzp.io/rzp/... URL below. Nothing secret goes here:
+      a payment link is safe to publish, which is why the page needs no server.
+    */
+    const PLANS = {
+      free:    { label: "Free",    price: 0,    url: "" },
+      premium: { label: "Premium", price: 699,  url: "" },
+      pro:     { label: "Pro",     price: 1999, url: "" }
+    };
+
+    const SUPPORT_EMAIL = "hello@bamaniatech.com";
+
+    const cta = document.getElementById("cta");
+    const ctaNote = document.getElementById("cta-note");
+    const pills = Array.from(document.querySelectorAll("[data-plan]"));
+    let selected = "pro";
+
+    function render() {
+      pills.forEach(p => p.setAttribute("aria-pressed", String(p.dataset.plan === selected)));
+      const plan = PLANS[selected];
+
+      if (selected === "free") {
+        cta.textContent = "Your current plan";
+        cta.href = "#";
+        cta.setAttribute("aria-disabled", "true");
+        ctaNote.textContent = "You have 5 free scans. Pick Premium or Pro to unlock batch folders and flip books.";
+        return;
+      }
+
+      cta.removeAttribute("aria-disabled");
+      cta.textContent = "Get " + plan.label + " · ₹" + plan.price.toLocaleString("en-IN");
+
+      if (plan.url) {
+        cta.href = plan.url;
+        cta.target = "_blank";
+        ctaNote.textContent = "Secure Razorpay checkout — UPI, cards, netbanking. One-time payment, lifetime access.";
+      } else {
+        cta.href = "mailto:" + SUPPORT_EMAIL +
+          "?subject=" + encodeURIComponent("Get " + plan.label + " plan (₹" + plan.price + ")") +
+          "&body=" + encodeURIComponent("I'd like the " + plan.label + " plan — ₹" + plan.price + " one-time. Please send me a payment link.");
+        cta.removeAttribute("target");
+        ctaNote.textContent = "We'll email you a secure payment link for the " + plan.label + " plan — no card details are taken on this site.";
+      }
+    }
+
+    pills.forEach(pill => {
+      pill.addEventListener("click", () => { selected = pill.dataset.plan; render(); });
+    });
+
+    cta.addEventListener("click", e => {
+      if (selected === "free" || !cta.getAttribute("href") || cta.getAttribute("href") === "#") e.preventDefault();
+    });
+
+    render();
+  </script>
+</body>
+</html>

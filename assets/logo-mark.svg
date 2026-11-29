@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 184" role="img" aria-label="Bamania's Tech">
+  <defs>
+    <linearGradient id="bt-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#C084FC"/>
+      <stop offset="0.4" stop-color="#A855F7"/>
+      <stop offset="0.72" stop-color="#9333EA"/>
+      <stop offset="1" stop-color="#7E22CE"/>
+    </linearGradient>
+
+    <path id="bt-silhouette" d="
+      M150 20 H236 A40 40 0 0 1 236 100 H150 Z
+      M150 100 H264 A32 32 0 0 1 264 164 H150 Z"/>
+
+    <path id="bt-b" fill-rule="evenodd" d="
+      M150 20 H236 A40 40 0 0 1 236 100 H150 Z
+      M177 44 H252 A16 16 0 0 1 252 76 H177 Z
+      M150 100 H264 A32 32 0 0 1 264 164 H150 Z
+      M177 121 H258 A11 11 0 0 1 258 143 H177 Z"/>
+  </defs>
+
+  <g fill="none" stroke="#F4575E" stroke-width="20">
+    <rect x="14" y="14" width="130" height="130"/>
+    <rect x="68" y="46" width="130" height="112"/>
+  </g>
+
+  <use href="#bt-silhouette" fill="#ffffff" stroke="#ffffff" stroke-width="14"/>
+
+  <g transform="translate(8 8)" opacity="0.22">
+    <use href="#bt-b" fill="#4C1D95"/>
+  </g>
+
+  <use href="#bt-b" fill="url(#bt-grad)"/>
+</svg>

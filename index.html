@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bamania's Tech — IT that works!</title>
+  <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --coral: #f4575e;
+      --purple: #7e22ce;
+      --purple-deep: #4c1d95;
+      --ink: #2a1150;
+      --muted: #6b5b85;
+      --wash: #f8f4ff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: #fff;
+      line-height: 1.6;
+    }
+
+    .wrap {
+      width: min(1080px, 92vw);
+      margin: 0 auto;
+    }
+
+    header {
+      border-bottom: 1px solid #ece4fa;
+      background: #fff;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 0;
+    }
+
+    .header-inner img {
+      height: 40px;
+      width: auto;
+      display: block;
+    }
+
+    .wordmark {
+      font-weight: 800;
+      font-style: italic;
+      letter-spacing: 0.06em;
+      font-size: 1rem;
+      color: var(--purple-deep);
+      text-transform: uppercase;
+    }
+
+    .header-inner nav {
+      margin-left: auto;
+    }
+
+    .header-inner nav a {
+      color: var(--purple-deep);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .header-inner nav a:hover { color: var(--purple); }
+
+    .hero {
+      text-align: center;
+      padding: 72px 0 64px;
+      background:
+        radial-gradient(900px 320px at 50% -8%, #f3e8ff, transparent 70%),
+        #fff;
+    }
+
+    .hero img {
+      width: min(320px, 68vw);
+      height: auto;
+      display: block;
+      margin: 0 auto 26px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(2rem, 6vw, 3.1rem);
+      font-style: italic;
+      letter-spacing: 0.04em;
+      color: var(--purple-deep);
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+
+    .tagline {
+      margin: 0 0 22px;
+      font-weight: 800;
+      font-style: italic;
+      color: var(--coral);
+      letter-spacing: 0.02em;
+    }
+
+    .hero p.lead {
+      max-width: 46ch;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .services {
+      padding: 0 0 84px;
+    }
+
+    .services-inner {
+      background: var(--wash);
+      border-radius: 22px;
+      padding: 44px min(6vw, 56px);
+    }
+
+    .services h2 {
+      margin: 0 0 28px;
+      font-size: 0.82rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--purple);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      color: var(--purple-deep);
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .rule {
+      width: 34px;
+      height: 4px;
+      border-radius: 2px;
+      margin-bottom: 14px;
+      background: linear-gradient(90deg, var(--coral), var(--purple));
+    }
+
+    footer {
+      border-top: 1px solid #ece4fa;
+      padding: 26px 0 34px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-inner img {
+      height: 26px;
+      width: auto;
+      display: block;
+      opacity: 0.85;
+    }
+
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; gap: 22px; }
+      .hero { padding: 52px 0 44px; }
+      .services { padding-bottom: 56px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap header-inner">
+      <a href="index.html" style="display:flex;align-items:center;gap:12px;text-decoration:none">
+        <img src="assets/logo-mark.svg" alt="Bamania's Tech logo">
+        <span class="wordmark">Bamania's Tech</span>
+      </a>
+      <nav><a href="plans.html">Plans</a></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <img src="assets/logo-mark.svg" alt="Bamania's Tech B logo mark">
+        <h1>Bamania's Tech</h1>
+        <p class="tagline">IT that works!</p>
+        <p class="lead">Practical IT support, cloud setup and security for small businesses — handled by people who pick up the phone.</p>
+      </div>
+    </section>
+
+    <section class="services">
+      <div class="wrap services-inner">
+        <h2>What we do</h2>
+        <div class="grid">
+          <div class="card">
+            <div class="rule"></div>
+            <h3>Managed IT support</h3>
+            <p>Day-to-day help for teams, from laptops and email to the printers nobody wants to touch.</p>
+          </div>
+          <div class="card">
+            <div class="rule"></div>
+            <h3>Cloud &amp; infrastructure</h3>
+            <p>Migration, hosting and backups sized for your business, not for a sales deck.</p>
+          </div>
+          <div class="card">
+            <div class="rule"></div>
+            <h3>Security &amp; recovery</h3>
+            <p>Access control, patching and tested restores so a bad day stays a small day.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <img src="assets/logo-mark.svg" alt="">
+      <span>Bamania's Tech — IT that works!</span>
+    </div>
+  </footer>
+</body>
+</html>
