@@ -1,3 +1,5 @@
 analysis/
 dist/
 artifacts/
+.stats-key
+.wrangler/

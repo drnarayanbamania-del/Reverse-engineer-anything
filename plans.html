@@ -445,6 +445,32 @@
 
     const SUPPORT_EMAIL = "hello@bamaniatech.com";
 
+    /*
+      Funnel counters: did anyone tap a tier, and did anyone go for checkout?
+      One fire-and-forget beacon to our own Worker, which increments a daily
+      counter. No cookies, no IDs, no third-party script, and respect for DNT.
+      Every failure path is swallowed — tracking must never block a sale.
+    */
+    const TRACK_URL = "/api/track";
+
+    function track(event, plan) {
+      try {
+        if (navigator.doNotTrack === "1" || window.doNotTrack === "1") return;
+        const body = JSON.stringify({ event, plan });
+        // sendBeacon returns false when the browser refuses to queue it, which
+        // is exactly the case the fetch fallback exists for.
+        const queued = navigator.sendBeacon &&
+          navigator.sendBeacon(TRACK_URL, new Blob([body], { type: "application/json" }));
+        if (queued) return;
+        fetch(TRACK_URL, {
+          method: "POST",
+          body,
+          headers: { "content-type": "application/json" },
+          keepalive: true
+        }).catch(() => {});
+      } catch (_) { /* never let analytics break the page */ }
+    }
+
     const cta = document.getElementById("cta");
     const ctaNote = document.getElementById("cta-note");
     const pills = Array.from(document.querySelectorAll("[data-plan]"));
@@ -479,11 +505,12 @@
     }
 
     pills.forEach(pill => {
-      pill.addEventListener("click", () => { selected = pill.dataset.plan; render(); });
+      pill.addEventListener("click", () => { selected = pill.dataset.plan; render(); track("plan_tap", selected); });
     });
 
     cta.addEventListener("click", e => {
-      if (selected === "free" || !cta.getAttribute("href") || cta.getAttribute("href") === "#") e.preventDefault();
+      if (selected === "free" || !cta.getAttribute("href") || cta.getAttribute("href") === "#") { e.preventDefault(); return; }
+      track("checkout_click", selected);
     });
 
     render();
